@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Jardins de la résidence</title>
+<meta name="claude:search" content="Proposition d'aménagement des jardins d'une résidence : des planches illustrées et une visite en 3D, à ouvrir depuis une page d'accueil.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#f4f1e8;color:#22301f;font:17px/1.5 system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:40px 20px}
+h1{font:600 30px/1.2 Georgia,serif;margin:0 0 12px}
+button{display:block;width:100%;margin:16px 0;padding:20px;border:0;border-radius:14px;background:#2f5d3a;color:#fff;font:600 19px system-ui,sans-serif;text-align:left;cursor:pointer}
+button small{display:block;font:400 14px system-ui,sans-serif;opacity:.85;margin-top:4px}
+button+button{background:#7a5c2e}
+p.n{font-size:14px;color:#5b6657}
+#vue{display:none;position:fixed;inset:0;flex-direction:column;background:#fff}
+#vue.on{display:flex}
+#vue button{margin:0;padding:10px 16px;border-radius:0;font-size:16px;background:#22301f}
+#vue iframe{flex:1;border:0;width:100%}
+</style></head><body>
+<main>
+<h1>Des idées pour les jardins de la résidence</h1>
+<p>Des allées paillées, des graminées et des petits massifs sobres en eau. C'est une proposition à discuter : rien n'est décidé.</p>
+<button type="button" data-p="planches.html">Voir les planches<small>Quatre jardins, plusieurs ambiances, plans et plantes</small></button>
+<button type="button" data-p="visite.html">Se promener en 3D<small>Plus long à charger : de préférence en Wi-Fi</small></button>
+<p class="n">Images de synthèse : ambiances indicatives, positions approximatives.</p>
+</main>
+<div id="vue"><button type="button" id="retour">← Accueil</button></div>
+<script>
+var v=document.getElementById('vue'),f=null;
+function voir(){var h=location.hash.slice(1),p=h==='planches'?'planches.html':h==='visite-3d'?'visite.html':null;
+if(f){f.remove();f=null}v.classList.toggle('on',!!p);
+if(p){f=document.createElement('iframe');f.src=p;f.allow='fullscreen';f.title=h;v.appendChild(f)}}
+document.querySelectorAll('main button').forEach(function(b){b.onclick=function(){location.hash=b.dataset.p==='planches.html'?'planches':'visite-3d'}});
+document.getElementById('retour').onclick=function(){location.hash='accueil'};
+addEventListener('hashchange',voir);voir();
+</script></body></html>
